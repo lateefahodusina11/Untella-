@@ -1,1 +1,390 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#321b35">
+<title>UNTELLA — Say anything. Ask anything. Stay unknown.</title>
+<style>
+:root {
+  --plum:#321b35;
+  --deep:#241329;
+  --rose:#c58c9b;
+  --gold:#d8bd91;
+  --cream:#fffaf5;
+  --muted:#806f7d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--plum);
+}
+header{
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--cream);
+}
+.logo{
+  font-family:Georgia,serif;
+  font-size:27px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+nav{display:flex;gap:20px;align-items:center}
+nav a{color:var(--plum);text-decoration:none;font-size:14px}
+button{
+  border:0;
+  cursor:pointer;
+  font-size:15px;
+  border-radius:9px;
+  padding:13px 20px;
+}
+.primary{background:var(--plum);color:white}
+.secondary{background:#f1e5e8;color:var(--plum)}
+main{min-height:75vh}
+.page{display:none}
+.page.active{display:block}
+.hero{
+  min-height:590px;
+  padding:90px 8%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(140deg,#fffaf5,#f3e5e8);
+}
+.hero-content{max-width:720px}
+.eyebrow{
+  color:#9b697d;
+  letter-spacing:4px;
+  font-size:12px;
+  text-transform:uppercase;
+}
+h1{
+  font-family:Georgia,serif;
+  font-size:clamp(42px,7vw,76px);
+  line-height:1.08;
+  font-weight:normal;
+  margin:22px 0;
+}
+h2{font-family:Georgia,serif;font-weight:normal}
+.hero p{
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.8;
+  max-width:570px;
+  margin:0 auto 30px;
+}
+.section{
+  padding:65px 8%;
+  text-align:center;
+}
+.section p{color:var(--muted);line-height:1.8}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+  max-width:900px;
+  margin:35px auto;
+}
+.card{
+  background:white;
+  border:1px solid #eee1e6;
+  border-radius:15px;
+  padding:25px;
+  text-align:left;
+}
+.card h3{font-family:Georgia,serif;font-weight:normal}
+.panel{
+  width:min(92%,480px);
+  margin:55px auto;
+  padding:32px;
+  background:white;
+  border:1px solid #eee1e6;
+  border-radius:18px;
+  box-shadow:0 12px 35px #321b3510;
+}
+.panel h2{text-align:center;font-size:30px}
+.panel>p{text-align:center;color:var(--muted);line-height:1.6}
+input,textarea{
+  width:100%;
+  padding:14px;
+  margin:8px 0 16px;
+  border:1px solid #e5d7dd;
+  border-radius:9px;
+  background:#fffdfb;
+  font:inherit;
+}
+textarea{min-height:110px;resize:vertical}
+label{font-size:13px;font-weight:bold}
+.full{width:100%}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+.dashboard{max-width:900px;margin:45px auto;padding:0 18px}
+.dashboard h1{font-size:42px}
+.message{
+  background:white;
+  border:1px solid #eee1e6;
+  border-radius:12px;
+  padding:18px;
+  margin:14px 0;
+  text-align:left;
+}
+.message p{line-height:1.6}
+.linkbox{
+  padding:14px;
+  background:#f5edf0;
+  border-radius:9px;
+  overflow-wrap:anywhere;
+  margin:15px 0;
+}
+footer{
+  padding:35px 8%;
+  background:var(--deep);
+  color:#fff2ec;
+  text-align:center;
+}
+footer p{font-size:13px;opacity:.75}
+.toast{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--deep);
+  color:white;
+  padding:13px 20px;
+  border-radius:10px;
+  display:none;
+  max-width:90%;
+  text-align:center;
+  z-index:10;
+}
+@media(max-width:600px){
+  header{padding:17px 5%}
+  nav{gap:10px}
+  nav a{font-size:12px}
+  .logo{font-size:22px}
+  .hero{min-height:520px;padding:65px 7%}
+  .panel{padding:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">UNTELLA</div>
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('login')">Log in</a>
+    <button class="primary" onclick="showPage('signup')">Get Started</button>
+  </nav>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">A space without names</div>
+      <h1>Say what you<br>can't say elsewhere.</h1>
+      <p>Ask anything. Share your thoughts. Let people send you anonymous questions and messages, without revealing their identity to you.</p>
+      <button class="primary" onclick="showPage('signup')">Get Started</button>
+      <p class="note" style="margin-top:20px">Say anything. Ask anything. Stay unknown.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>A little more freedom. A little less fear.</h2>
+    <p>UNTELLA gives conversations a different kind of space.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Ask freely</h3>
+        <p>Send questions without displaying your name to the recipient.</p>
+      </div>
+      <div class="card">
+        <h3>Answer your way</h3>
+        <p>Choose which answers, if any, you want to share publicly.</p>
+      </div>
+      <div class="card">
+        <h3>Stay in control</h3>
+        <p>Decide what you share and what remains private.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="signup" class="page">
+  <div class="panel">
+    <h2>Create your space</h2>
+    <p>Choose a username to start your UNTELLA demo.</p>
+    <form onsubmit="signup(event)">
+      <label>Username</label>
+      <input id="newname" placeholder="Choose a username" maxlength="20" required>
+      <button class="primary full">Create demo profile</button>
+    </form>
+    <p class="note">This is a demonstration only. It does not create a secure account or save your profile online.</p>
+    <p>Already have a demo profile? <a href="#" onclick="showPage('login')">Log in</a></p>
+  </div>
+</section>
+
+<section id="login" class="page">
+  <div class="panel">
+    <h2>Welcome back</h2>
+    <p>Enter your demo username.</p>
+    <form onsubmit="login(event)">
+      <label>Username</label>
+      <input id="loginname" placeholder="Your username" required>
+      <button class="primary full">Continue</button>
+    </form>
+    <p class="note">Demo only. Do not enter a real password or private information.</p>
+  </div>
+</section>
+
+<section id="dashboard" class="page">
+  <div class="dashboard">
+    <h1>Hello, <span id="dashname">there</span>.</h1>
+    <p>Your UNTELLA space starts here.</p>
+    <h2>Your demo link</h2>
+    <div class="linkbox" id="profilelink"></div>
+    <button class="secondary" onclick="copyLink()">Copy link</button>
+    <h2 style="margin-top:40px">Your inbox</h2>
+    <p class="note">Messages submitted in this demo stay only in this browser session.</p>
+    <div id="inbox"></div>
+    <button class="secondary" onclick="showPage('settings')">Settings</button>
+    <button class="secondary" onclick="logout()">Log out</button>
+  </div>
+</section>
+
+<section id="profile" class="page">
+  <div class="panel">
+    <h2 id="profiletitle">Ask me anything</h2>
+    <p>Send an anonymous demo message.</p>
+    <form onsubmit="sendMessage(event)">
+      <label>Your message</label>
+      <textarea id="question" maxlength="500" placeholder="Write your question here..." required></textarea>
+      <button class="primary full">Send message</button>
+    </form>
+    <p class="note">This is a local demonstration, not a live anonymous messaging service.</p>
+  </div>
+</section>
+
+<section id="settings" class="page">
+  <div class="panel">
+    <h2>Settings</h2>
+    <p>Manage your demo space.</p>
+    <button class="secondary full" onclick="showPage('dashboard')">Back to dashboard</button>
+    <button class="secondary full" style="margin-top:12px" onclick="logout()">Log out</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">UNTELLA</div>
+  <p>Say anything. Ask anything. Stay unknown.</p>
+  <p>Privacy matters. Be kind. Report harmful behaviour.</p>
+  <p>© 2026 UNTELLA</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let username = "";
+let messages = [];
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  const page=document.getElementById(id);
+  if(page) page.classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function notify(message){
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.style.display="block";
+  setTimeout(()=>toast.style.display="none",2500);
+}
+
+function signup(event){
+  event.preventDefault();
+  username=document.getElementById("newname").value.trim().replace(/\s+/g,"");
+  if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){
+    notify("Use 3–20 letters, numbers or underscores.");
+    return;
+  }
+  openDashboard();
+}
+
+function login(event){
+  event.preventDefault();
+  username=document.getElementById("loginname").value.trim().replace(/\s+/g,"");
+  if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){
+    notify("Please enter a valid username.");
+    return;
+  }
+  openDashboard();
+}
+
+function openDashboard(){
+  document.getElementById("dashname").textContent=username;
+  document.getElementById("profilelink").textContent=location.origin+"/?user="+encodeURIComponent(username);
+  renderInbox();
+  showPage("dashboard");
+}
+
+function copyLink(){
+  const link=document.getElementById("profilelink").textContent;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(link).then(()=>notify("Demo link copied!")).catch(()=>notify(link));
+  }else{
+    notify(link);
+  }
+}
+
+function sendMessage(event){
+  event.preventDefault();
+  const message=document.getElementById("question").value.trim();
+  if(!message) return;
+  messages.push(message);
+  document.getElementById("question").value="";
+  notify("Demo message received!");
+  showPage("home");
+}
+
+function renderInbox(){
+  const inbox=document.getElementById("inbox");
+  inbox.innerHTML="";
+  if(messages.length===0){
+    inbox.textContent="No demo messages yet.";
+    return;
+  }
+  messages.forEach(message=>{
+    const item=document.createElement("div");
+    item.className="message";
+    const text=document.createElement("p");
+    text.textContent=message;
+    item.appendChild(text);
+    inbox.appendChild(item);
+  });
+}
+
+function logout(){
+  username="";
+  showPage("home");
+}
+
+const requestedUser=new URLSearchParams(location.search).get("user");
+if(requestedUser){
+  document.getElementById("profiletitle").textContent="Ask "+requestedUser+" anything";
+  showPage("profile");
+}
+</script>
+
+</body>
+</html>
+
