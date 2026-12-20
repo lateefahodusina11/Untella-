@@ -80,17 +80,51 @@
         <button id="login-tab" class="tab" onclick="setAuthMode('login')">Log in</button>
       </div>
 
-      <form id="auth-form">
-        <label for="username">Username</label>
-        <input id="username" type="text" placeholder="Choose a username" required maxlength="20">
+      
+<form id="auth-form">
+  <div id="username-area">
+    <label for="username">Username</label>
+    <input
+      id="username"
+      type="text"
+      placeholder="Choose a username"
+      maxlength="25"
+      autocomplete="username"
+    >
+  </div>
 
-        <div id="password-area">
-          <label for="password">Password</label>
-          <input id="password" type="password" placeholder="Create a password" autocomplete="new-password">
-        </div>
+  <label for="email">Email address</label>
+  <input
+    id="email"
+    type="email"
+    placeholder="Enter your email"
+    autocomplete="email"
+    required
+  >
 
-        <button class="primary-btn full" type="submit" id="auth-submit">Create account →</button>
-      </form>
+  <div id="password-area">
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      placeholder="Create a password"
+      autocomplete="new-password"
+      minlength="8"
+      required
+    >
+  </div>
+
+  <button class="primary-btn full" type="submit" id="auth-submit">
+    Create account →
+  </button>
+</form>
+
+<p class="small-note">
+  Your email is used for account access and verification.
+</p>
+
+<p id="auth-message" class="message"></p>
+      
       <p class="small-note">
         Account access is not connected to a secure authentication service yet.
         Don't use a real password.
